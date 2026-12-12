@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tilted Maze Muncher Wiki</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>body{font-family:Georgia,serif;max-width:860px;margin:2em auto;padding:0 1em;color:#222}nav a{margin-right:1em}.page{display:none}.page.on{display:block}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px}</style>
+</head><body><h1>Tilted Maze Muncher Wiki</h1><nav id="nav"></nav><div id="pages"></div>
+<script>
+const PAGES = [{"file": "01-overview.md", "title": "1. Overview", "body": "# 1. Overview\n\n| Field | Value | Evidence |\n|---|---|---|\n| Platform | DOS/Windows beta | [stated] generated docs; installer-era binaries |\n| Year | 1998 | [stated] `3DPac.txt` \"V0.1 Beta 1998\" |\n| Genre | Isometric maze / Muncher clone | [stated] readme describes isometric engine, ghosts, pills |\n\n## What the game is\n\nA first-person-of-the-maze isometric maze-chase game: the player\nnavigates a 3D-rendered isometric maze eating pills, and eating a large\n\"power\" pill turns the ghosts blue so they can be eaten in turn. The\nbeta ships **one level**. The readme calls the engine \"almost finished\"\nwith masking bugs remaining.\n\n## What this holds\n\nNo source code, manual, or recordings exist.\n\n## Result\n\nThe binaries cannot be meaningfully studied without a DOS/Windows machine and are not redistributed.\n"}, {"file": "about-this-project.md", "title": "About this project", "body": "# About this project\n\nInspired by an older game. It is not affiliated with or endorsed by that game's creators or rights holders.\n\n\nEarlier revisions of this repository hold the longer background notes.\n"}];
+PAGES.forEach(function (p, i) {
+  const a = document.createElement('a'); a.href = '#' + p.file; a.textContent = p.title; document.getElementById('nav').appendChild(a);
+  const d = document.createElement('div'); d.className = 'page'; d.id = p.file; d.innerHTML = marked.parse(p.body); document.getElementById('pages').appendChild(d);
+});
+function show() { const id = location.hash.slice(1) || PAGES[0].file; document.querySelectorAll('.page').forEach(function (d) { d.classList.toggle('on', d.id === id); }); }
+window.addEventListener('hashchange', show); show();
+</script></body></html>

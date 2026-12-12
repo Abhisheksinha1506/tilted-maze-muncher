@@ -1,0 +1,9 @@
+1998
+browser-game
+game
+html5-canvas
+isometric
+javascript
+maze-game
+retro-game
+software-of-sweden
