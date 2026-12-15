@@ -7,16 +7,17 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<canvas id="scene"></canvas>
 <div id="app">
 
   <section id="screen-title" class="screen">
     <div class="title-block">
-      <div class="title-kicker">ISOMETRIC MAZE</div>
-      <h1>TILTED MAZE MUNCHER</h1>
-      <div class="title-sub">V0.1 BETA</div>
+      <div class="title-kicker">Isometric maze</div>
+      <h1>Tilted Maze Muncher</h1>
+      <div class="title-sub">v0.1 beta</div>
       <p class="title-tag">Eat every pill. Turn the ghosts blue. Don't get caught.</p>
       <div class="title-buttons">
-        <button id="btnNew" class="btn primary">NEW GAME</button>
+        <button id="btnNew" class="btn primary">New game</button>
       </div>
       <div id="bestText" class="title-foot"></div>
       <div class="title-foot">Runs in your browser</div>
@@ -25,55 +26,55 @@
 
   <section id="screen-briefing" class="screen">
     <div class="panel narrow">
-      <h2>BRIEFING</h2>
+      <h2>How to play</h2>
       <p>One maze. Two hundred pills. Four ghosts with opinions.</p>
       <ul class="brief-list">
-        <li>Arrow keys / WASD — move</li>
+        <li>Arrow keys or WASD to move</li>
         <li>Eat all pills to clear the level</li>
-        <li>Power pellets turn ghosts blue — eat them for big points</li>
+        <li>Power pellets turn ghosts blue. Eat them for big points</li>
         <li>3 lives. Ghosts scatter, chase, and hunt.</li>
       </ul>
-      <button id="btnBegin" class="btn primary">START</button>
+      <button id="btnBegin" class="btn primary">Start</button>
     </div>
   </section>
 
   <section id="screen-play" class="screen">
     <header id="hud">
-      <div class="hud-left"><span id="scoreText">SCORE 0</span></div>
+      <div class="hud-left"><span id="scoreText">Score 0</span></div>
       <div class="hud-mid"><span id="livesText"></span><span id="pelletText"></span><span id="frightText"></span></div>
       <div class="hud-right">
-        <button id="muteBtn" class="btn small">SOUND</button>
-        <button id="btnPause" class="btn small">PAUSE</button>
+        <button id="muteBtn" class="btn small">Sound on</button>
+        <button id="btnPause" class="btn small">Pause</button>
       </div>
     </header>
-    <div id="stage"><canvas id="scene" width="960" height="540"></canvas></div>
   </section>
 
   <section id="screen-pause" class="screen">
     <div class="panel narrow">
-      <h2>PAUSED</h2>
+      <h2>Paused</h2>
       <div class="title-buttons">
-        <button id="btnResume" class="btn primary">RESUME</button>
-        <button id="btnQuitTitle" class="btn">QUIT TO TITLE</button>
+        <button id="btnResume" class="btn primary">Resume</button>
+        <button id="btnQuitTitle" class="btn">Quit to title</button>
       </div>
     </div>
   </section>
 
   <section id="screen-end" class="screen">
     <div class="panel narrow">
-      <h2 id="endTitle">GAME OVER</h2>
+      <h2 id="endTitle">Game over</h2>
       <p id="endText"></p>
       <p id="endStats" class="dim"></p>
       <div class="title-buttons">
-        <button id="btnAgain" class="btn primary">PLAY AGAIN</button>
-        <button id="btnTitle2" class="btn">TITLE</button>
+        <button id="btnAgain" class="btn primary">Play again</button>
+        <button id="btnTitle2" class="btn">Title</button>
       </div>
     </div>
   </section>
 
 </div>
-<script src="js/fx.js"></script><script src="js/data.js"></script>
+<script src="js/data.js"></script>
 <script src="js/sim.js"></script>
+<script src="js/fx.js"></script>
 <script src="js/render.js"></script>
 <script src="js/game.js"></script>
 <a id="source-link" href="https://github.com/Abhisheksinha1506/tilted-maze-muncher" target="_blank" rel="noopener" style="position:fixed;right:6px;bottom:4px;z-index:9999;font:11px/1.4 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:4px;text-decoration:none;opacity:.6">Source on GitHub</a>

@@ -40,9 +40,9 @@
     });
     if (name === "end") {
       const win = s && s.status === "won";
-      $("endTitle").textContent = win ? "LEVEL CLEAR" : "GAME OVER";
+      $("endTitle").textContent = win ? "Level clear!" : "Game over";
       $("endText").textContent = win
-        ? "Every pill devoured. The maze falls silent — you cleared the beta's one level."
+        ? "Every pill devoured. The maze falls silent. You cleared the beta's one level."
         : "The ghosts got you. Three lives, spent.";
       $("endStats").textContent = `Score ${s ? s.score : 0} · Best ${best}`;
       if (win) sfx.win(); else sfx.lose();
@@ -92,20 +92,15 @@
   }
 
   function renderHUD() {
-    const sc = $("scoreText"); if (sc) sc.textContent = "SCORE " + s.score;
-    const lv = $("livesText"); if (lv) lv.textContent = "LIVES " + "●".repeat(Math.max(0, s.lives)) + "○".repeat(Math.max(0, D.lives - s.lives));
+    const sc = $("scoreText"); if (sc) sc.textContent = "Score " + s.score;
+    const lv = $("livesText"); if (lv) lv.textContent = "●".repeat(Math.max(0, s.lives)) + "○".repeat(Math.max(0, D.lives - s.lives));
     const pl = $("pelletText"); if (pl) pl.textContent = s.pelletsLeft + " pills left";
-    const fr = $("frightText"); if (fr) fr.textContent = s.frightenedT > 0 ? "FRIGHTENED " + s.frightenedT.toFixed(1) + "s" : "";
+    const fr = $("frightText"); if (fr) fr.textContent = s.frightenedT > 0 ? "Ghosts are edible: " + s.frightenedT.toFixed(1) + "s" : "";
   }
 
   function drawScene() {
-    const cv = $("scene"); if (!cv || !s) return;
-    const ctx = cv.getContext("2d");
-    const dpr = (typeof devicePixelRatio !== "undefined" ? devicePixelRatio : 1);
-    const view = { w: cv.clientWidth || 960, h: cv.clientHeight || 540 };
-    if (cv.width !== Math.round(view.w * dpr)) { cv.width = Math.round(view.w * dpr); cv.height = Math.round(view.h * dpr); }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    REN.render(ctx, s, view, performance.now() / 1000);
+    // no game on the title screen: the renderer then plays its own demo
+    REN.render($("scene").getContext("2d"), screen === "title" ? null : s);
   }
 
   function init() {
@@ -113,7 +108,7 @@
     window.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase(); keys[k] = true;
       if (k === "escape" || k === "p") { if (screen === "play") pause(); else if (screen === "pause") resume(); }
-      if (k === "m") { muted = !muted; const b = $("muteBtn"); if (b) b.textContent = muted ? "MUTED" : "SOUND"; }
+      if (k === "m") { muted = !muted; const b = $("muteBtn"); if (b) b.textContent = muted ? "Sound off" : "Sound on"; }
     });
     window.addEventListener("keyup", (e) => { keys[e.key.toLowerCase()] = false; });
     $("btnNew").onclick = newGame;
@@ -123,8 +118,8 @@
     $("btnQuitTitle").onclick = toTitle;
     $("btnAgain").onclick = () => { newGame(); };
     $("btnTitle2").onclick = toTitle;
-    $("muteBtn").onclick = () => { muted = !muted; $("muteBtn").textContent = muted ? "MUTED" : "SOUND"; };
-    const bt = $("bestText"); if (bt) bt.textContent = best > 0 ? "BEST " + best : "";
+    $("muteBtn").onclick = () => { muted = !muted; $("muteBtn").textContent = muted ? "Sound off" : "Sound on"; };
+    const bt = $("bestText"); if (bt) bt.textContent = best > 0 ? "Best score " + best : "";
     setScreen("title");
     requestAnimationFrame(frame);
   }
