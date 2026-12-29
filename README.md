@@ -8,6 +8,9 @@ Isometric maze chase: eat every pellet, dodge four ghosts with different habits,
 
 **Play it:** https://tilted-maze-muncher.vercel.app
 
+
+![tilted-maze-muncher Architecture](docs/architecture.svg)
+
 ## Features
 
 - **Isometric maze** — 19×21 hand-laid symmetric level, 201 pellets and
